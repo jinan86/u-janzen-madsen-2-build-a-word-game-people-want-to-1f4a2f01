@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vowel Thief — a word game</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #141021; color: #f2ead8;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { max-width: 960px; margin: 0 auto; padding: 6px 20px 8px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; padding: 4px 2px 8px; border-bottom: 2px solid #3a2f5b; flex-wrap: wrap; }
+  .brand { font-size: 26px; font-weight: 900; letter-spacing: 2px; color: #ffd23f; }
+  .hud { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hud span { background: #241d3d; border: 1px solid #4b3f73; border-radius: 999px;
+    padding: 6px 12px; font-size: 15px; font-weight: 700; }
+  .panel { background: #241d3d; border: 2px solid #4b3f73; border-radius: 16px;
+    padding: 16px 26px; margin-top: 12px; }
+  .kicker { color: #ffd23f; font-weight: 800; letter-spacing: 3px; margin: 0 0 2px; font-size: 13px; }
+  h1 { margin: 0 0 6px; font-size: 36px; letter-spacing: 1px; }
+  h2 { margin: 12px 0 4px; font-size: 19px; color: #ffd23f; }
+  .tagline { font-size: 17px; margin: 0 0 10px; color: #d9d0f5; }
+  .example { background: #141021; border: 1px dashed #6b5a9e; border-radius: 10px;
+    padding: 8px 14px; margin: 6px 0 2px; font-size: 17px; }
+  .example .pattern { font-size: 24px; letter-spacing: 6px; font-weight: 900; color: #ffd23f; margin-right: 14px; }
+  .rules { margin: 4px 0; padding-left: 20px; font-size: 14.5px; line-height: 1.4; }
+  .rules li { margin-bottom: 2px; }
+  .cols { display: flex; gap: 26px; }
+  .cols > div { flex: 1; min-width: 0; }
+  .panel.over h1 { font-size: 32px; }
+  button { cursor: pointer; border: none; border-radius: 10px; font-size: 16px;
+    font-weight: 700; padding: 10px 18px; background: #3a2f5b; color: #f2ead8; }
+  button:hover:not(:disabled) { background: #4b3f73; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button.primary { background: #ffd23f; color: #241d3d; }
+  button.primary:hover:not(:disabled) { background: #ffe06b; }
+  button.big { display: block; margin: 14px auto 2px; font-size: 19px; padding: 12px 28px;
+    background: #ffd23f; color: #241d3d; }
+  button.big:hover { background: #ffe06b; }
+  .hint { text-align: center; color: #b9aed6; font-size: 14px; margin: 6px 0 0; }
+  .round-label { color: #ffd23f; font-weight: 800; letter-spacing: 2px; margin: 0 0 8px; font-size: 15px; }
+  .clue { font-size: 21px; margin: 6px 0 16px; }
+  .tiles { display: flex; gap: 8px; justify-content: center; margin: 8px 0 14px; flex-wrap: wrap; }
+  .tile { width: 52px; height: 62px; display: flex; align-items: center; justify-content: center;
+    font-size: 34px; font-weight: 900; background: #141021; border: 2px solid #6b5a9e; border-radius: 10px; }
+  .tile.missing { border-style: dashed; color: #ffd23f; }
+  .pattern-line { text-align: center; font-size: 16px; color: #d9d0f5; margin: 4px 0 16px; }
+  .guess-row { display: flex; gap: 10px; justify-content: center; }
+  #guess { font-size: 22px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+    padding: 10px 14px; border-radius: 10px; border: 2px solid #6b5a9e; background: #141021;
+    color: #f2ead8; width: 340px; text-align: center; }
+  #guess:focus { outline: 3px solid #ffd23f; }
+  .actions { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .feedback { min-height: 26px; font-size: 19px; font-weight: 700; text-align: center; margin: 16px 0 6px; }
+  .feedback.good { color: #7ee787; }
+  .feedback.bad { color: #ff9a8a; }
+  .feedback.hint { color: #ffd23f; }
+  .tries { text-align: center; color: #b9aed6; font-size: 15px; margin: 4px 0 0; }
+  table.breakdown { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14.5px; }
+  table.breakdown th, table.breakdown td { border-bottom: 1px solid #4b3f73; padding: 4px 8px; text-align: left; }
+  table.breakdown th { color: #ffd23f; }
+  .foot { text-align: center; color: #8d83ad; font-size: 13.5px; padding: 12px 0 4px; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
